@@ -1,0 +1,334 @@
+/* github card, dither, marquee, misc ui */
+
+.ghcard {
+  position: relative;
+  border: 1px solid var(--line);
+  background:  var(--ink-2);
+  padding: 14px;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.4s var(--ease);
+  will-change: transform;
+  box-shadow:  7px 7px 0 0 var(--ink-3);
+}
+.ghcard::before,
+.ghcard::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--white);
+  pointer-events: none;
+}
+.ghcard::before {
+  top: -1px;
+  right: -1px;
+  border-left: 0;
+  border-bottom: 0;
+}
+.ghcard::after {
+  bottom: -1px;
+  left: -1px;
+  border-right: 0;
+  border-top: 0;
+}
+.ghcard__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ghcard__avatar {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  flex: 0 0 auto;
+  background:  var(--ink-3);
+}
+.ghcard__id {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.ghcard__id strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.ghcard__id span {
+  display: block;
+  font-size: 11px;
+  color: var(--grey-3);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ghcard__badge {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--line-soft);
+  color: var(--grey-2);
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+.ghcard__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line-soft);
+}
+.ghcard__stat {
+  padding: 10px 10px 9px;
+  border-right: 1px solid var(--line-soft);
+}
+.ghcard__stat:first-child {
+  padding-left: 0;
+}
+.ghcard__stat:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.ghcard__stat b {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.ghcard__stat span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--grey-3);
+  margin-top: 5px;
+}
+.ghcard__langs {
+  display: flex;
+  height: 6px;
+  margin: 14px 0 8px;
+  gap: 2px;
+}
+.ghcard__langs i {
+  display: block;
+  background: var(--paper);
+  height: 100%;
+}
+.ghcard__langs i:nth-child(2n) {
+  background: var(--grey-3);
+}
+.ghcard__langs i:nth-child(3n) {
+  background: var(--grey-4);
+}
+.ghcard__langlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--grey-3);
+  margin-bottom: 12px;
+}
+.ghcard__repos li {
+  border-top: 1px solid var(--line-soft);
+}
+.ghcard__repos a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 2px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--grey-1);
+  transition:
+    background-color 0.16s linear,
+    color 0.16s linear;
+}
+.ghcard__repos a:hover {
+  background: var(--white);
+  color: var(--ink);
+  padding-inline: 8px;
+}
+.ghcard__repos em {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--grey-3);
+}
+.ghcard__repos a:hover em {
+  color: var(--grey-4);
+}
+.ghcard__foot {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--grey-3);
+}
+.ghcard__foot a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--paper);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.tilt-layer {
+  transform: translateZ(14px);
+}
+
+/* dither band: a blocky light-to-dark seam between sections */
+.dither {
+  position: relative;
+  width: 100%;
+  height: clamp(28px, 4vw, 52px);
+  overflow: hidden;
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.dither canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.marquee {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  background: var(--ink);
+}
+.marquee__row {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  width: max-content;
+  animation: marq 42s linear infinite;
+}
+.marquee:hover .marquee__row {
+  animation-play-state: paused;
+}
+.marquee__row span {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--grey-3);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+}
+.marquee__row span::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--grey-4);
+}
+.marquee__row b {
+  color: var(--paper);
+  font-weight: 400;
+}
+@keyframes marq {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__row {
+    animation: none;
+  }
+}
+
+/* small pixel grid used behind quotes / empty states */
+.pixelpad {
+  position: relative;
+  background-color:  var(--ink-2);
+  background-image: none;
+}
+.pixelpad::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--dither-tile, none);
+  background-size: 8px 8px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+
+/* a blocky dither seam used on buttons and cards: the mask pattern shifts
+   in steps on hover, so the edge reads as ascii-art pixels rather than a fade */
+.dither-edge {
+  position: relative;
+}
+.dither-edge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--white);
+  opacity: 0;
+  -webkit-mask-image: var(--bayer);
+  mask-image: var(--bayer);
+  -webkit-mask-size: 5px 5px;
+  mask-size: 5px 5px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  pointer-events: none;
+  transition:
+    opacity 0.24s steps(3, end),
+    -webkit-mask-position 0.42s steps(4, end),
+    mask-position 0.42s steps(4, end);
+}
+.dither-edge:hover::after,
+.dither-edge:focus-visible::after {
+  opacity: 0.85;
+  -webkit-mask-position: 5px 5px;
+  mask-position: 5px 5px;
+}
+
+/* the small signal block under the github card */
+.ghsignal {
+  border: 1px solid var(--line-soft);
+  display: grid;
+  background: #0a0a0a;
+}
+.ghsignal div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--grey-3);
+}
+.ghsignal div:last-child {
+  border-bottom: 0;
+}
+.ghsignal b {
+  color: var(--paper);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.ghsignal .dot {
+  width: 5px;
+  height: 5px;
+  background: var(--paper);
+  margin-right: 6px;
+  display: inline-block;
+}

@@ -1,0 +1,28 @@
+{
+  // use the typescript that ships with this project, not the one vs code bundles
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+
+  // eslint 9 flat config lives in eslint.config.mjs
+  "eslint.useFlatConfig": true,
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+
+  // keep the editor quiet: build output and screenshots are not source
+  "search.exclude": {
+    "**/.next": true,
+    "**/.cache": true,
+    "**/node_modules": true,
+    "**/images": true,
+    "**/data": true
+  },
+  "files.watcherExclude": {
+    "**/.next/**": true,
+    "**/.cache/**": true,
+    "**/node_modules/**": true,
+    "**/images/**": true
+  },
+  "files.associations": {
+    "*.css": "css"
+  },
+  "editor.formatOnSave": false
+}

@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# local tooling output: screenshots, server logs, puppeteer scripts
+.cache/
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+
+# scratch sqlite file: the live data lives in turso
+data/*.db
+data/*.db-*
+data/*.db-journal
+
+# photo originals, before scripts/optimize.mjs writes public/img
+images/
+
+# hosts, editors, os noise
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

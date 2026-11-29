@@ -1,0 +1,646 @@
+/* settings: the gear, its panel, and the light theme */
+
+.nav__gear {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  padding-inline: 14px;
+  border-left: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--grey-2);
+  background: none;
+  cursor: pointer;
+  transition:
+    color 0.16s linear,
+    background-color 0.16s linear;
+}
+.nav__gear span:not(.nf) {
+  display: none;
+}
+.nav__gear:hover,
+.nav__gear[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--paper);
+}
+.nav__gear:focus-visible {
+  outline: 1px dashed var(--paper);
+  outline-offset: -4px;
+}
+@media (min-width: 1100px) {
+  .nav__gear span:not(.nf) {
+    display: inline;
+  }
+}
+
+/* panel ---------------------------------------------------------------- */
+.settings-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s linear;
+}
+[data-theme='light'] .settings-scrim {
+  background: rgba(255, 255, 255, 0.35);
+}
+.settings-scrim[data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.settings {
+  position: fixed;
+  right: var(--pad);
+  top: calc(var(--nav-h) + 12px);
+  z-index: 90;
+  width: min(340px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--paper);
+  transform: translateY(-10px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.18s linear,
+    transform 0.22s var(--ease);
+}
+.settings[data-open='true'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.settings__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.settings__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
+}
+.settings__close {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-soft);
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+}
+.settings__close:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.settings__close:focus-visible,
+.settings__seg button:focus-visible,
+.settings__foot button:focus-visible {
+  outline: 1px dashed var(--paper);
+  outline-offset: 2px;
+}
+
+.settings__group {
+  padding: 14px 12px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.settings__label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--grey-3);
+  text-transform: lowercase;
+}
+.settings__seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line-soft);
+}
+.settings__seg button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 11px;
+  border: 0;
+  border-right: 1px solid var(--line-soft);
+  background: none;
+  color: var(--grey-2);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.16s linear,
+    color 0.16s linear;
+}
+.settings__seg button:last-child {
+  border-right: 0;
+}
+.settings__seg button b {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+.settings__seg button span {
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: var(--grey-3);
+}
+.settings__seg button:hover {
+  background: var(--ink-3);
+}
+.settings__seg button[data-active='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.settings__seg button[data-active='true'] span {
+  color: var(--ink-2);
+}
+
+.settings__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--grey-3);
+}
+.settings__foot button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+.settings__foot button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .settings {
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+    top: calc(var(--nav-h) + 8px);
+  }
+}
+
+/* ------------------------------------------------------------- light theme */
+[data-theme='light'] {
+  --ink: #f1f1ee;
+  --ink-2: #e8e8e3;
+  --ink-3: #deded8;
+  --paper: #101010;
+  --white: #000000;
+  --grey-1: #2a2a2a;
+  --grey-2: #474747;
+  --grey-3: #6a6a6a;
+  --grey-4: #9b9b9b;
+  --grey-5: #d3d3cc;
+  --line: #141414;
+  --line-soft: #c6c6bd;
+}
+
+[data-theme='light'] .nav {
+  background: var(--ink);
+}
+[data-theme='light'] .nav__gear:hover,
+[data-theme='light'] .nav__gear[aria-expanded='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-theme='light'] .settings__seg button[data-active='true'] span {
+  color: var(--ink-2);
+}
+
+/* surfaces that were pinned to near-black */
+[data-theme='light'] .sk,
+[data-theme='light'] .crow,
+[data-theme='light'] .pf,
+[data-theme='light'] .words__empty,
+[data-theme='light'] .words__card,
+[data-theme='light'] .drawer,
+[data-theme='light'] .pmodal__card,
+[data-theme='light'] .certs__card,
+[data-theme='light'] .certs,
+[data-theme='light'] .certs__bar,
+[data-theme='light'] .pcase__media,
+[data-theme='light'] .pcase__embed,
+[data-theme='light'] .dino {
+  background: var(--ink-2);
+}
+
+[data-theme='light'] input,
+[data-theme='light'] textarea,
+[data-theme='light'] select {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--line-soft);
+}
+[data-theme='light'] input::placeholder,
+[data-theme='light'] textarea::placeholder {
+  color: var(--grey-3);
+}
+
+/* the small greys need a lift on paper */
+[data-theme='light'] .about__note-body,
+[data-theme='light'] .about__note-foot,
+[data-theme='light'] .pcase__prose p,
+[data-theme='light'] .pcase__steps p,
+[data-theme='light'] .pcase__features p,
+[data-theme='light'] .pcase__note,
+[data-theme='light'] .pcase__linknote,
+[data-theme='light'] .sk__note,
+[data-theme='light'] .sk__detail,
+[data-theme='light'] .crow__meta,
+[data-theme='light'] .post__meta,
+[data-theme='light'] .hero__lede,
+[data-theme='light'] .footer__note {
+  color: var(--grey-2);
+}
+
+/* the dither overlays read as dirt on a light page — but never dim a whole
+   button: `.dither-edge` is an element with the text inside it */
+[data-theme='light'] .dither,
+[data-theme='light'] .dither-band {
+  opacity: 0.28;
+}
+[data-theme='light'] .dither-edge::after {
+  opacity: 0;
+}
+[data-theme='light'] .dither-edge:hover::after,
+[data-theme='light'] .dither-edge:focus-visible::after {
+  opacity: 0.6;
+}
+[data-theme='light'] .pixel-field canvas {
+  opacity: 0.4;
+}
+
+.pcase__langnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--grey-2);
+  background: var(--ink-2);
+}
+.pcase__langnote .marker {
+  margin-top: 5px;
+  flex: 0 0 auto;
+}
+
+/* the github card and the availability bars are pinned dark on purpose in the
+   dark theme; on paper they follow the tokens */
+[data-theme='light'] .ghcard {
+  background: var(--ink-2);
+  box-shadow: 7px 7px 0 0 var(--ink-3);
+}
+[data-theme='light'] .ghcard::before,
+[data-theme='light'] .ghcard::after {
+  border-color: var(--line);
+}
+[data-theme='light'] .ghcard__avatar {
+  background: var(--ink-3);
+}
+[data-theme='light'] .ghcard__badge,
+[data-theme='light'] .ghcard__langs i,
+[data-theme='light'] .ghcard a,
+[data-theme='light'] .ghcard__repo {
+  color: var(--grey-2);
+}
+[data-theme='light'] .ghsignal {
+  background: transparent;
+}
+[data-theme='light'] .ghsignal div {
+  background: var(--ink-2);
+  border-color: var(--line-soft);
+}
+[data-theme='light'] .ghsignal span {
+  color: var(--grey-2);
+}
+[data-theme='light'] .ghsignal b {
+  color: var(--paper);
+}
+
+/* the gear sits inside a tight nav row — keep the label on one line */
+.nav__gear {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.nav__gear svg,
+.nav__gear .nf {
+  line-height: 1;
+}
+
+/* greys that were tuned for a black surface */
+[data-theme='light'] .sk__top .t-small,
+[data-theme='light'] .sk__note,
+[data-theme='light'] .sk__foot,
+[data-theme='light'] .sk__foot b,
+[data-theme='light'] .sk__bar + span,
+[data-theme='light'] .pcase__mini span,
+[data-theme='light'] .settings__seg button span,
+[data-theme='light'] .ghcard__stat span,
+[data-theme='light'] .exp__year,
+[data-theme='light'] .exp__org,
+[data-theme='light'] .exp__note,
+[data-theme='light'] .crow__meta,
+[data-theme='light'] .footer__col p,
+[data-theme='light'] .footer__boot,
+[data-theme='light'] .drawer__intro > p,
+[data-theme='light'] .field > span,
+[data-theme='light'] .field__count,
+[data-theme='light'] .pcase__facts dt,
+[data-theme='light'] .pcase__steps .pcase__num,
+[data-theme='light'] .pcase__features .pcase__num,
+[data-theme='light'] .pcase__embed-bar,
+[data-theme='light'] .pcase__next-grid a span,
+[data-theme='light'] .pcase__next-label,
+[data-theme='light'] .pcase__foot,
+[data-theme='light'] .certs__foot,
+[data-theme='light'] .certs__side p,
+[data-theme='light'] .certs__counts span,
+[data-theme='light'] .words__empty {
+  color: var(--grey-2);
+}
+[data-theme='light'] .words__card p,
+[data-theme='light'] .words__card span {
+  color: var(--grey-2);
+}
+[data-theme='light'] .words__card {
+  background: var(--ink-2);
+  border-color: var(--line-soft);
+}
+[data-theme='light'] .modal__note,
+[data-theme='light'] .pmodal__note {
+  border-color: var(--grey-4);
+  color: var(--grey-2);
+}
+[data-theme='light'] .certs__card {
+  background: var(--ink-2);
+}
+[data-theme='light'] .certs__sheet,
+[data-theme='light'] .certs__panel {
+  background: var(--ink);
+}
+
+/* the portrait caption strip was pinned to a dark scrim */
+[data-theme='light'] .pf__hud {
+  background: rgba(241, 241, 238, 0.92);
+  border-top-color: var(--line-soft);
+  color: var(--grey-2);
+}
+[data-theme='light'] .pf__hud button {
+  border-color: var(--line);
+  color: var(--paper);
+}
+[data-theme='light'] .pf__hud button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* the guestbook form was a black card by design; on paper it follows the tokens */
+[data-theme='light'] .words__form {
+  background: var(--ink-2);
+  border-color: var(--line);
+}
+[data-theme='light'] .words__form h3 {
+  color: var(--paper);
+}
+[data-theme='light'] .words__form > .t-small,
+[data-theme='light'] .words__form-foot .t-small,
+[data-theme='light'] .field > span,
+[data-theme='light'] .field__count {
+  color: var(--grey-2);
+}
+[data-theme='light'] .words__form input,
+[data-theme='light'] .words__form textarea {
+  background: var(--ink);
+  border-color: var(--line-soft);
+  color: var(--paper);
+}
+[data-theme='light'] .words__form .form-note {
+  color: var(--grey-2);
+}
+
+/* labels that live inside split fields */
+[data-theme='light'] .field span,
+[data-theme='light'] .field label span,
+[data-theme='light'] .words__form .field span {
+  color: var(--grey-2);
+}
+
+/* the drawers and the project sheet were always paper-white panels with black
+   borders, so on the light page they keep that palette instead of flipping */
+[data-theme='light'] .drawer,
+[data-theme='light'] .pmodal__card {
+  --paper: #f5f5f5;
+  --white: #ffffff;
+  --ink: #0a0a0a;
+  --ink-2: #101010;
+  --ink-3: #161616;
+  --line: #0a0a0a;
+  --line-soft: #2e2e2e;
+  --grey-1: #d4d4d4;
+  --grey-2: #9a9a9a;
+  --grey-3: #6b6b6b;
+  --grey-4: #3a3a3a;
+  background: #f5f5f5;
+  color: #0a0a0a;
+}
+[data-theme='light'] .drawer__end {
+  background: #0a0a0a;
+  color: #f5f5f5;
+  border-top-color: #0a0a0a;
+}
+[data-theme='light'] .drawer__end h3,
+[data-theme='light'] .drawer__end p {
+  color: #d4d4d4;
+}
+[data-theme='light'] .drawer__close {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+}
+
+/* the small labels that sit on paper need the darker grey, not the mid one */
+[data-theme='light'] .crow__label,
+[data-theme='light'] .workrow__idx,
+[data-theme='light'] .settings__label,
+[data-theme='light'] .settings__seg button span,
+[data-theme='light'] .ghcard__stat span,
+[data-theme='light'] .ghcard__id span,
+[data-theme='light'] .sk__foot,
+[data-theme='light'] .about__facts dt,
+[data-theme='light'] .pcase__facts dt,
+[data-theme='light'] .hero__strip span,
+[data-theme='light'] .sec-head__label,
+[data-theme='light'] .sec-head__note,
+[data-theme='light'] .nav__link,
+[data-theme='light'] .nav__readout-idx,
+[data-theme='light'] .nav__meta,
+[data-theme='light'] .t-small {
+  color: var(--grey-2);
+}
+
+/* the certificate sheet is a paper panel as well */
+[data-theme='light'] .certsheet__card {
+  --paper: #f5f5f5;
+  --white: #ffffff;
+  --ink: #0a0a0a;
+  --ink-2: #101010;
+  --line: #0a0a0a;
+  --line-soft: #2e2e2e;
+  --grey-1: #d4d4d4;
+  --grey-2: #6b6b6b;
+  --grey-3: #555555;
+  background: #f5f5f5;
+  color: #0a0a0a;
+}
+
+/* muted text inside paper panels needs a darker grey than the dark theme used */
+[data-theme='light'] .drawer,
+[data-theme='light'] .pmodal__card {
+  --grey-2: #6b6b6b;
+  --grey-3: #555555;
+}
+[data-theme='light'] .cert__issuer,
+[data-theme='light'] .cert__open,
+[data-theme='light'] .cert__tags span,
+[data-theme='light'] .cert__meta,
+[data-theme='light'] .certs__card .t-small,
+[data-theme='light'] .ghcard__langs i {
+  color: var(--grey-2);
+}
+
+[data-theme='light'] .ghcard .ghcard__langs i,
+[data-theme='light'] .certs__brand i {
+  color: var(--grey-2);
+}
+
+[data-theme='light'] .ghcard__langs i,
+[data-theme='light'] .settings__foot,
+[data-theme='light'] .settings__foot span {
+  color: var(--grey-2);
+}
+
+[data-theme='light'] .ghcard__langs span,
+[data-theme='light'] .ghcard__langs b {
+  color: var(--grey-2);
+}
+
+[data-theme='light'] .ghcard__langlist span,
+[data-theme='light'] .ghcard__langlist {
+  color: var(--grey-2);
+}
+[data-theme='light'] .sk__foot .nf {
+  color: var(--grey-2);
+}
+
+/* light mode: inside the paper panels, muted text goes near-black so nothing
+   reads as washed out (drawer, project sheet, certificate sheet and cards) */
+[data-theme='light'] .drawer,
+[data-theme='light'] .pmodal__card,
+[data-theme='light'] .certsheet__card {
+  --grey-1: #1b1b1b;
+  --grey-2: #101010;
+  --grey-3: #2b2b2b;
+  --grey-4: #4a4a4a;
+}
+
+[data-theme='light'] .drawer .t-small,
+[data-theme='light'] .drawer__title,
+[data-theme='light'] .drawer__intro p,
+[data-theme='light'] .workrow__idx,
+[data-theme='light'] .workrow__meta,
+[data-theme='light'] .workrow__meta span,
+[data-theme='light'] .workrow__arrow,
+[data-theme='light'] .exp__year,
+[data-theme='light'] .exp__org,
+[data-theme='light'] .exp__note,
+[data-theme='light'] .pmodal__summary,
+[data-theme='light'] .pmodal__text p,
+[data-theme='light'] .pmodal__meta span,
+[data-theme='light'] .pmodal__meta b,
+[data-theme='light'] .pmodal__note,
+[data-theme='light'] .pmodal__stack span,
+[data-theme='light'] .pmodal__next span,
+[data-theme='light'] .certsheet__summary,
+[data-theme='light'] .certsheet__meta,
+[data-theme='light'] .certsheet__meta span,
+[data-theme='light'] .certsheet__meta b,
+[data-theme='light'] .certsheet__meta div,
+[data-theme='light'] .certsheet__covers li,
+[data-theme='light'] .certsheet__foot,
+[data-theme='light'] .certsheet__footbar,
+[data-theme='light'] .certsheet__footbar span,
+[data-theme='light'] .certsheet__title,
+[data-theme='light'] .certsheet__nav,
+[data-theme='light'] .certsheet__stack span,
+[data-theme='light'] .cert--light .t-small {
+  color: #101010;
+}
+
+/* the drawer's dark closing block keeps light text, just brighter */
+[data-theme='light'] .drawer__end h3 {
+  color: #ffffff;
+}
+[data-theme='light'] .drawer__end p {
+  color: #eeeeee;
+}
+
+/* cards on the certificate wall sit on the light page, not inside a panel */
+[data-theme='light'] .cert__issuer,
+[data-theme='light'] .cert__open,
+[data-theme='light'] .cert__idx,
+[data-theme='light'] .cert__hours,
+[data-theme='light'] .cert__body p,
+[data-theme='light'] .cert__tags span,
+[data-theme='light'] .certs__card .t-small,
+[data-theme='light'] .certs__side-kicker,
+[data-theme='light'] .certs__counts span,
+[data-theme='light'] .certs__foot {
+  color: #101010;
+}
+
+[data-theme='light'] .certsheet__head .t-small,
+[data-theme='light'] .pmodal__head .drawer__title,
+[data-theme='light'] .certsheet__title span {
+  color: #101010;
+}
+
+[data-theme='light'] .nav__gear {
+  color: #101010;
+}
+
+/* the repo language tags and the language list sat at ~4.4:1 on paper */
+[data-theme='light'] .ghcard__repos em,
+[data-theme='light'] .ghcard__langlist {
+  color: #474747;
+}
