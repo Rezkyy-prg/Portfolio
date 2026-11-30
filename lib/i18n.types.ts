@@ -20,7 +20,9 @@ export type Ui = {
     ghJoined: string;
   };
   about: { label: string; note: string; works: string; info: string; certs: string; hint: string; photoLabel: string; facts: [string, string][]; lede: string; body: string[] };
-  skills: { label: string; heading: string; hint: string; caption: string; detail: string; scroll: string; assessed: string; collapse: string };
+  skills: { label: string;
+    hard: string;
+    soft: string; heading: string; hint: string; caption: string; detail: string; scroll: string; assessed: string; collapse: string };
   panels: {
     worksTitle: string;
     worksBody: string;

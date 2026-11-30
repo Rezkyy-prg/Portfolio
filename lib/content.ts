@@ -262,6 +262,7 @@ export const projects: Project[] = [
 
 export type Skill = {
   name: string;
+  group: "hard" | "soft";
   value: number;
   note: string;
   detail: string;
@@ -271,6 +272,7 @@ export type Skill = {
 export const skills: Skill[] = [
   {
     name: "html5",
+    group: "hard",
     value: 75,
     note: "markup that survives real content",
     detail:
@@ -279,6 +281,7 @@ export const skills: Skill[] = [
   },
   {
     name: "javascript",
+    group: "hard",
     value: 30,
     note: "the browser as a material",
     detail:
@@ -287,6 +290,7 @@ export const skills: Skill[] = [
   },
   {
     name: "css3",
+    group: "hard",
     value: 55,
     note: "layout, type, restraint",
     detail:
@@ -295,6 +299,7 @@ export const skills: Skill[] = [
   },
   {
     name: "scratch",
+    group: "hard",
     value: 85,
     note: "where the logic started",
     detail:
@@ -303,6 +308,7 @@ export const skills: Skill[] = [
   },
   {
     name: "game design",
+    group: "hard",
     value: 75,
     note: "loops before graphics",
     detail:
@@ -311,6 +317,7 @@ export const skills: Skill[] = [
   },
   {
     name: "ui/ux design",
+    group: "hard",
     value: 60,
     note: "hierarchy before decoration",
     detail:
@@ -319,6 +326,7 @@ export const skills: Skill[] = [
   },
   {
     name: "git + github",
+    group: "hard",
     value: 60,
     note: "small commits, readable history",
     detail:
@@ -327,6 +335,7 @@ export const skills: Skill[] = [
   },
   {
     name: "english",
+    group: "hard",
     value: 70,
     note: "read, written, spoken",
     detail:
@@ -335,6 +344,7 @@ export const skills: Skill[] = [
   },
   {
     name: "problem solving",
+    group: "soft",
     value: 65,
     note: "debugging as a method",
     detail:
@@ -343,6 +353,7 @@ export const skills: Skill[] = [
   },
   {
     name: "responsibility",
+    group: "soft",
     value: 85,
     note: "a deadline is a design constraint",
     detail:
@@ -351,6 +362,7 @@ export const skills: Skill[] = [
   },
   {
     name: "creativity",
+    group: "soft",
     value: 85,
     note: "constraints make the idea",
     detail:
@@ -359,6 +371,7 @@ export const skills: Skill[] = [
   },
   {
     name: "self-learning",
+    group: "soft",
     value: 80,
     note: "docs over tutorials",
     detail:
@@ -367,6 +380,7 @@ export const skills: Skill[] = [
   },
   {
     name: "critical thinking",
+    group: "soft",
     value: 70,
     note: "ask what the page is for",
     detail:
@@ -375,6 +389,7 @@ export const skills: Skill[] = [
   },
   {
     name: "adaptability",
+    group: "soft",
     value: 70,
     note: "new stack, same habits",
     detail:

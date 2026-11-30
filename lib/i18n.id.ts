@@ -59,6 +59,8 @@ export const idUi: Ui = {
   },
   skills: {
     label: 'keahlian',
+    hard: 'hard skill',
+    soft: 'soft skill',
     heading: 'yang bisa aku pegang',
     hint: 'klik satu baris buat buka detail',
     caption: '',

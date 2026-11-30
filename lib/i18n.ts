@@ -60,8 +60,10 @@ const en: Ui = {
   },
   skills: {
     label: 'skills',
+    hard: 'hard skill',
+    soft: 'soft skill',
     heading: 'what i can hold',
-    hint: 'click a row to open the detail',
+    hint: '',
     caption: '',
     detail: 'detail',
     scroll: 'scroll',

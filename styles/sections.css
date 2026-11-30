@@ -143,17 +143,61 @@
   letter-spacing: -0.02em;
   font-weight: 500;
 }
-.skills__rail {
-  display: grid;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: min-content;
-  align-content: center;
+.skills__groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vh, 20px);
+}
+.skills__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skills__label {
+  display: flex;
+  align-items: center;
   gap: 10px;
   padding-inline: var(--pad);
-  height: auto;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: var(--grey-2);
+  text-transform: lowercase;
+}
+.skills__label span:last-child {
+  color: var(--grey-3);
+  font-variant-numeric: tabular-nums;
+}
+/* the rule draws itself in when the section reaches the viewport */
+.skills__label::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line-soft);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s var(--ease) 0.1s;
+}
+.skills[data-in='true'] .skills__label::after {
+  transform: scaleX(1);
+}
+.skills__rail {
+  display: flex;
   align-items: stretch;
+  gap: 10px;
+  padding-inline: var(--pad);
+  width: max-content;
   will-change: transform;
+}
+
+/* cards rise into place, one after another */
+.skills .sk {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.skills[data-in='true'] .sk {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 45ms);
 }
 .sk {
   position: relative;
@@ -171,7 +215,8 @@
   transition:
     border-color 0.24s linear,
     background-color 0.24s linear,
-    transform 0.4s var(--ease);
+    transform 0.5s var(--ease),
+    opacity 0.55s var(--ease);
 }
 .sk--tall {
   grid-row: span 1;
@@ -181,6 +226,8 @@
 }
 .sk:hover {
   border-color: var(--grey-2);
+}
+.skills[data-in='true'] .sk:hover {
   transform: translateY(-3px);
 }
 .sk[data-open='true'] {
@@ -336,10 +383,17 @@
   .skills__rail {
     display: flex;
     flex-direction: column;
+    width: 100%;
     height: auto;
     gap: 8px;
     padding-block: 18px;
     transform: none !important;
+  }
+  .skills__group + .skills__group {
+    margin-top: 6px;
+  }
+  .skills__groups {
+    gap: 0;
   }
   .sk,
   .sk--wide {
