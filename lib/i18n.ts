@@ -48,7 +48,6 @@ const en: Ui = {
       ['base', 'handil bakti, id'],
       ['now', 'smkn 2 banjarmasin'],
       ['stack', 'html · css · js'],
-      ['open', 'freelance + full-time'],
       ['reply', '~1 day'],
     ],
     lede: 'Muhammad Rezky Maulana— game developer in handil bakti, south kalimantan.',

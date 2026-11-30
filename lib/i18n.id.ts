@@ -47,7 +47,6 @@ export const idUi: Ui = {
       ['domisili', 'handil bakti, id'],
       ['sekarang', 'smkn 2 banjarmasin'],
       ['stack', 'html · css · js'],
-      ['terbuka', 'freelance + full-time'],
       ['dibalas', '~1 hari'],
     ],
     lede: 'Muhammad Rezky Maulana — game developer di handil bakti, kalimantan selatan.',
