@@ -200,7 +200,10 @@
   display: block;
 }
 
+/* top band: right under the fixed nav, always moving */
 .marquee {
+  position: relative;
+  z-index: 30;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   padding: 10px 0;
@@ -211,15 +214,17 @@
   align-items: center;
   gap: 34px;
   width: max-content;
+  will-change: transform;
   animation: marq 42s linear infinite;
 }
 .marquee:hover .marquee__row {
   animation-play-state: paused;
 }
+/* readable in both themes: grey-3 only passes 4.5:1 on paper, not on ink */
 .marquee__row span {
   font-size: 11px;
   letter-spacing: 0.22em;
-  color: var(--grey-3);
+  color: var(--grey-2);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -243,9 +248,12 @@
     transform: translate3d(-50%, 0, 0);
   }
 }
+/* the band keeps moving even when the system asks for less motion — just slower,
+   so it wins over the global reduce-motion reset in base.css */
 @media (prefers-reduced-motion: reduce) {
   .marquee__row {
-    animation: none;
+    animation-duration: 110s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
