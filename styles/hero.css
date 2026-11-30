@@ -157,7 +157,8 @@
   gap: clamp(26px, 4vw, 68px);
   padding-block: clamp(16px, 2.6vh, 34px) clamp(14px, 2vh, 26px);
   align-items: stretch;
-  min-height: calc(100svh - var(--nav-h) - 46px);
+  /* nav + strip + moving band, so the band lands inside the first screen */
+  min-height: calc(100svh - var(--nav-h) - 90px);
 }
 .hero__left {
   display: flex;
