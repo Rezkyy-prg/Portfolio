@@ -12,7 +12,8 @@
     "fonts": "node scripts/build-nerd-font.mjs",
     "db:push:remote": "node scripts/db-remote.mjs push",
     "db:copy": "node scripts/db-remote.mjs copy",
-    "db:status": "node scripts/db-remote.mjs status"
+    "db:status": "node scripts/db-remote.mjs status",
+    "db:token:check": "node scripts/token-swap.mjs --check"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

@@ -76,6 +76,78 @@ ADMIN_PASSWORD      = <password untuk prompt browser di /admin>   # opsional
 
 ---
 
+## 3b. kalau repo tidak muncul di daftar vercel
+
+vercel hanya melihat repo yang **diizinkan** ke github app-nya. dua jalan:
+
+**lewat vercel** (di halaman import, [vercel.com/new](https://vercel.com/new))
+
+1. di bawah daftar repo ada tautan **Adjust GitHub App Permissions**
+2. jendela github terbuka → pilih **Only select repositories** → centang repo ini → **Save**
+3. balik ke vercel, refresh — repo muncul
+
+**lewat github** (dipakai kalau tautan di atas error / popup diblokir)
+
+1. buka [github.com/settings/installations](https://github.com/settings/installations)
+2. cari baris **Vercel** → **Configure**
+3. bagian **Repository access** → **Only select repositories** → pilih repo → **Save**
+4. kembali ke vercel/new, repo sudah terlihat
+
+kalau repo milik **organisasi**, pemilik org harus menyetujui instalasi app itu
+(Organization settings → Third-party access → Vercel) sebelum muncul di vercel.
+
+### ganti git provider
+
+vercel juga menerima gitlab dan bitbucket:
+
+1. dasbor vercel → **Settings** (akun pribadi) → **Git**
+2. **Connect Git Provider** → pilih **GitLab** atau **Bitbucket** → izinkan
+3. buka lagi **Add New → Project**, pilih repo dari provider baru
+
+### tanpa git sama sekali (cadangan)
+
+kalau tidak mau menghubungkan provider, folder lokal bisa langsung diunggah:
+
+```bash
+npx vercel          # preview
+npx vercel --prod   # produksi
+```
+
+konsekuensinya: **tidak ada auto-deploy per push** — setiap perubahan harus
+di-upload ulang dengan perintah yang sama. env var tetap diisi di dasbor vercel.
+
+## 3c. build & output settings
+
+biarkan **default**. next.js terdeteksi sendiri, dan menimpa nilai ini justru
+sering merusak build:
+
+| field | isi | override? |
+| --- | --- | --- |
+| Framework Preset | Next.js | tidak |
+| Build Command | `next build` | **tidak** (biarkan kosong = default) |
+| Output Directory | `.next` | **tidak** |
+| Install Command | `npm install` | tidak (atau `npm ci`) |
+| Development Command | `next dev` | tidak |
+| Root Directory | `./` | hanya kalau repo berisi lebih dari satu project |
+| Node.js Version | 20.x atau 22.x | set di Settings → General |
+
+tidak ada variabel tambahan yang perlu: **bukan** `PORT`, **bukan** `NODE_ENV`,
+dan jangan pernah menaruh token dengan awalan `NEXT_PUBLIC_` (itu menempel ke
+bundle browser).
+
+urutan penting: **isi environment variables dulu, baru deploy pertama.** halaman
+depan membaca daftar buku tamu saat build (ISR 30 detik), jadi kalau env database
+belum ada, build pertama akan sukses tapi dinding words kosong sampai redeploy.
+
+### scope env
+
+saat menambahkan env var, centang **Production** dan **Preview**. preview
+memakai database yang sama — kalau tidak mau entri uji dari preview masuk ke
+situs live, isi database kedua khusus preview.
+
+mengubah nilai env nanti: **Settings → Environment Variables → edit → Redeploy**
+(nilai baru tidak dipakai sebelum deploy ulang).
+
 ## 4. verifikasi setelah live
 
 kerjakan berurutan, semua di URL produksi:
