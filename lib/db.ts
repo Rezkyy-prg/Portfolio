@@ -9,6 +9,23 @@ const url =
   process.env.DATABASE_URL ?? process.env.TURSO_DATABASE_URL ?? 'file:./data/portfolio.db';
 const authToken = process.env.DATABASE_AUTH_TOKEN ?? process.env.TURSO_AUTH_TOKEN;
 
+// a placeholder in the hosting dashboard is the most common deploy mistake: the
+// url looks fine until libsql tries to parse it and dies with "Invalid URL".
+if (/[<>]/.test(url) || /%3C|%3E/i.test(url)) {
+  throw new Error(
+    `DATABASE_URL still contains a placeholder: ${url}
+` +
+      "replace <slug> with your turso organization, e.g. libsql://rez-portfolio-yourorg.aws-ap-southeast-1.turso.io",
+  );
+}
+if (!url.startsWith("file:")) {
+  try {
+    new URL(url.replace(/^libsql:/, "https:"));
+  } catch {
+    throw new Error(`DATABASE_URL is not a valid url: ${url}`);
+  }
+}
+
 // libsql will not create the folder for a file: url, so do it once at boot.
 if (url.startsWith('file:')) {
   try {

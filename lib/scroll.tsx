@@ -13,7 +13,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import gsap from 'gsap';
 
 type FrameFn = (scrollY: number) => void;
 
