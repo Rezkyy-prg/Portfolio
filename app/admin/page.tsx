@@ -77,10 +77,7 @@ export default function AdminPage() {
     <main className="admin">
       <div className="wrap">
         <h1>guestbook admin</h1>
-        <p className="t-small" style={{ maxWidth: '60ch', lineHeight: 1.7 }}>
-          nothing on the words wall is public until you approve it here. entries land in
-          data/portfolio.db. change ADMIN_TOKEN in .env.local before this goes anywhere public.
-        </p>
+    
 
         <form
           className="admin__bar"

@@ -47,7 +47,7 @@ export type Certificate = {
 export const certificates: Certificate[] = [
   {
     id: "gemini-certified-student",
-    index: "01",
+    index: "",
     title: "Gemini Certified Student",
     issuer: "Gemini",
     year: "2026",
@@ -65,7 +65,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: "most-brilliant-mind",
-    index: "02",
+    index: "",
     title: "The Most Brilliant Mind Student",
     issuer: "SMPN 24 Banjarmasin",
     year: "2026",
@@ -83,7 +83,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: "third-rank-cohort",
-    index: "03",
+    index: "",
     title: "3rd Place — Cohort Ranking",
     issuer: "SMPN 24 Banjarmasin",
     year: "2026",
@@ -101,7 +101,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: "ki-hajar-genius-olympiad",
-    index: "04",
+    index: "",
     title: "Silver Medalist — Ki Hajar Genius Olympiad (Science)",
     issuer: "Olimpiade Sains Pelajar",
     year: "2025",
@@ -119,7 +119,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: "english-bronze-medalist",
-    index: "05",
+    index: "",
     title: "Bronze Medalist — English",
     issuer: "Lembaga Kompetisi Indonesia",
     year: "2025",
@@ -137,7 +137,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: "top-academic-achievement",
-    index: "06",
+    index: "",
     title: "1st Highest Academic Achievement",
     issuer: "SDN Semangat Dalam 2",
     year: "2023",
