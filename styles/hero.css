@@ -175,34 +175,6 @@
   color: var(--grey-2);
   text-transform: lowercase;
 }
-.hero__kicker .bar {
-  width: clamp(24px, 6vw, 90px);
-  height: 1px;
-  background: var(--line);
-  flex: 0 0 auto;
-}
-.hero__kicker .live {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--grey-2);
-}
-.hero__kicker .live i {
-  width: 6px;
-  height: 6px;
-  background: var(--paper);
-  animation: blink 2.4s steps(1, end) infinite;
-}
-@keyframes blink {
-  0%,
-  62% {
-    opacity: 1;
-  }
-  63%,
-  100% {
-    opacity: 0.15;
-  }
-}
 
 .hero__title {
   margin-top: clamp(10px, 2vh, 26px);

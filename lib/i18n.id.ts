@@ -367,7 +367,7 @@ export const idContent: IdContent = {
     status: 'terbuka untuk peluang',
     hero: {
       ...site.hero,
-      kicker: 'game developer — kalimantan, indonesia',
+      kicker: 'game developer — handil bakti',
       lines: ['aku ubah', 'ide jadi', 'dunia interaktif.'],
       lede:
         'masih belajar jadi game & web developer. aku bikin pengalaman interaktif lewat kode dan kreativitas — belajar, coba-coba, dan terus rapikan tiap proyek.',

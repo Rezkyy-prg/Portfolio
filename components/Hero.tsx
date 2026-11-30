@@ -162,11 +162,6 @@ export function Hero({ profile }: { profile: GithubProfile }) {
       <div className="wrap hero__inner">
         <div className="hero__left">
           <div className="hero__kicker" data-hero="kicker">
-            <span className="live">
-              <i />
-              {site.status}
-            </span>
-            <span className="bar" />
             <span>{site.hero.kicker}</span>
           </div>
 

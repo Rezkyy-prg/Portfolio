@@ -11,10 +11,10 @@ export const site = {
   locale: "banjarmasin, id — gmt+8",
   email: "rezkymaulana22111@gmail.com",
   github: "https://github.com/Rezkyy-prg",
-  status: "open for work",
+  status: "open to work",
   year: "2026",
   hero: {
-    kicker: "game developer — kalimantan, indonesia",
+    kicker: "game developer — handil bakti",
     lines: ["i turn", "ideas into", "interactive worlds."],
     lede: "aspiring game & web developer. i build interactive experiences through code and creativity — learning, experimenting, and refining every project along the way.",
     hidden: "this is only the first layer. keep digging.",
