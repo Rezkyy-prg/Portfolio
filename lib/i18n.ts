@@ -47,10 +47,10 @@ const en: Ui = {
       ['role', 'game developer'],
       ['base', 'handil bakti, id'],
       ['now', 'smkn 2 banjarmasin'],
-      ['stack', 'html · css · js'],
+      ['stack', 'next.js · gsap · threejs'],
       ['reply', '~1 day'],
     ],
-    lede: 'Muhammad Rezky Maulana— game developer in handil bakti, south kalimantan.',
+    lede: 'Muhammad Rezky Maulana — game developer in handil bakti, south kalimantan.',
     body: [
       'i am drawn to technology, mostly game development and web development. i like learning new things, exploring ideas, and turning them into real digital work through code and design.',
       'i am curious, careful with the details, and i try to be responsible for whatever i am handed. i also know there is a lot i still have to learn, so i keep sharpening my skills and building confidence through projects.',

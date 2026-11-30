@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Nav } from './Nav';
+import { KyokoSiteBg } from './kyoko/KyokoScene';
 import { Cursor } from './Cursor';
 import { WorksPanel, InfoPanel } from './Panels';
 import { ProjectSheet } from './ProjectSheet';
@@ -99,6 +100,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       <a className="skip" href="#about">
         {copy.ui.skip}
       </a>
+      <KyokoSiteBg />
       <Nav />
       <div className="push-catcher" data-open={!!drawer} onClick={closeDrawer} aria-hidden="true" />
       <main className="shell" data-push={side} id="shell">

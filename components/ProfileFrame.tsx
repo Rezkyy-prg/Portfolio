@@ -100,7 +100,7 @@ export function ProfileFrame() {
       <div className="pf__layer" ref={layer}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/img/profile.webp"
+          src="/img/profile.jpg"
           alt="rez"
           draggable={false}
           onError={() => setBroken(true)}

@@ -1,0 +1,164 @@
+/* a single full-screen study: the canvas is the page */
+
+html.kyoko,
+html.kyoko body {
+  height: 100%;
+  overflow: hidden;
+  background: #07070a;
+  color-scheme: dark;
+  overscroll-behavior: none;
+}
+
+html.kyoko body {
+  margin: 0;
+}
+
+.kyoko-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #07070a;
+  cursor: crosshair;
+}
+
+.kyoko-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* opacity is per placement: the stage is full strength, the hero is quieter */
+  --layer: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.kyoko-canvas[data-ready='true'] {
+  opacity: var(--layer);
+}
+
+.kyoko-canvas--stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ---------- hero backdrop: same scene, quieter and click-through ---------- */
+
+.kyoko-canvas--backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  --layer: 0.52;
+  mask-image: radial-gradient(
+    115% 100% at 62% 38%,
+    #000 32%,
+    rgba(0, 0, 0, 0.55) 62%,
+    transparent 88%
+  );
+  -webkit-mask-image: radial-gradient(
+    115% 100% at 62% 38%,
+    #000 32%,
+    rgba(0, 0, 0, 0.55) 62%,
+    transparent 88%
+  );
+}
+
+[data-theme='light'] .kyoko-canvas--backdrop {
+  /* the scene draws light ink on black; flip it for paper */
+  --layer: 0.44;
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+
+/* a second, css-level grain so the texture survives canvas resets */
+.kyoko-stage__grain {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  animation: kyoko-grain 0.9s steps(3, end) infinite;
+}
+
+@keyframes kyoko-grain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(-3%, 2%, 0);
+  }
+  66% {
+    transform: translate3d(2%, -3%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kyoko-stage__grain {
+    animation: none;
+  }
+}
+
+/* keep the site's floating settings scrim from tinting the study */
+html.kyoko .kyoko-canvas--backdrop {
+  position: absolute;
+}
+
+html.kyoko .settings-scrim {
+  display: none;
+}
+
+/* ---------- site background: one fixed layer behind the whole portfolio ---------- */
+
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #07070a;
+}
+
+.kyoko-canvas--site {
+  position: absolute;
+  inset: 0;
+  --layer: 0.62;
+}
+
+.site-bg__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    125% 95% at 50% 10%,
+    rgba(10, 10, 10, 0.38) 0%,
+    rgba(10, 10, 10, 0.84) 52%,
+    rgba(10, 10, 10, 0.93) 100%
+  );
+}
+
+[data-theme='light'] .site-bg {
+  background: var(--ink);
+}
+
+[data-theme='light'] .kyoko-canvas--site {
+  --layer: 0.42;
+  filter: invert(1);
+}
+
+[data-theme='light'] .site-bg__scrim {
+  background: radial-gradient(
+    125% 95% at 50% 10%,
+    rgba(241, 241, 238, 0.4) 0%,
+    rgba(241, 241, 238, 0.87) 52%,
+    rgba(241, 241, 238, 0.94) 100%
+  );
+}
+
+/* the page itself becomes a window onto that layer */
+.shell {
+  background: transparent;
+  z-index: 1;
+}

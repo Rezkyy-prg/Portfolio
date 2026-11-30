@@ -16,7 +16,6 @@ export const site = {
   hero: {
     kicker: "game developer — handil bakti",
     lines: ["i turn", "ideas into", "interactive worlds."],
-    lede: "aspiring game & web developer. i build interactive experiences through code and creativity — learning, experimenting, and refining every project along the way.",
     hidden: "this is only the first layer. keep digging.",
     ctaPrimary: "things i build",
     ctaSecondary: "github",

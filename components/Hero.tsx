@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Icon } from "./Icon";
-import { PixelField } from "./PixelField";
 import { GithubCard } from "./GithubCard";
 import { useScroll } from "@/lib/scroll";
 import { useUi } from "./UiProvider";
@@ -24,8 +23,6 @@ export function Hero({ profile }: { profile: GithubProfile }) {
   const rootRef = useRef<HTMLElement>(null);
   const ctaRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
-  const [lead, ...tailParts] = site.hero.lede.split(". ");
-  const tail = tailParts.join(". ");
 
   // intro for everything that is not the headline: the headline runs on CSS
   // keyframes so it can never be left hidden by a stalled tween.
@@ -37,7 +34,6 @@ export function Hero({ profile }: { profile: GithubProfile }) {
       const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.15 });
       tl.from('[data-hero="kicker"]', { y: 14, opacity: 0, duration: 0.7 })
         .from('[data-hero="foot"]', { y: 10, opacity: 0, duration: 0.6 }, 0.45)
-        .from('[data-hero="lede"]', { y: 16, opacity: 0, duration: 0.7 }, 0.5)
         // opacity only: the primary button owns its own transform (magnetic hover),
         // and two effects writing `y` left it parked 14px low after the intro.
         .from('[data-hero="action"]', { opacity: 0, duration: 0.6, stagger: 0.08 }, 0.58)
@@ -159,7 +155,6 @@ export function Hero({ profile }: { profile: GithubProfile }) {
 
   return (
     <section id="hero" className="hero" ref={rootRef} data-scroll-section>
-      <PixelField />
       <div className="wrap hero__inner">
         <div className="hero__left">
           <div className="hero__kicker" data-hero="kicker">
@@ -210,9 +205,6 @@ export function Hero({ profile }: { profile: GithubProfile }) {
           </div>
 
           <div className="hero__lower">
-            <p className="hero__lede" data-hero="lede">
-              <strong>{lead}</strong>. {tail}
-            </p>
             <div className="hero__actions">
               <button
                 type="button"
