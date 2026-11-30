@@ -154,15 +154,7 @@ export const idUi: Ui = {
     heading: 'butuh halaman yang tetap enak dilihat di siang hari?',
     colophonBody:
       'huruf: JetBrains Mono. ikon: subset 50 glyph Symbols Nerd Font Mono. sisanya kode.',
-    marquee: [
-      'monokrom',
-      'sudut siku',
-      'huruf kecil',
-      'satu scroll engine',
-      'dibikin, bukan digenerate',
-      'sambungan piksel',
-      'huruf dulu',
-    ],
+    marquee: ['game developer', 'handil bakti', 'web tinkerer', 'pixel enthusiast', 'lifelong learner'],
   },
   dino: {
     egg: 'easter egg 03 / dino',

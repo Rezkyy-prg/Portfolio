@@ -217,9 +217,6 @@
   will-change: transform;
   animation: marq 42s linear infinite;
 }
-.marquee:hover .marquee__row {
-  animation-play-state: paused;
-}
 /* readable in both themes: grey-3 only passes 4.5:1 on paper, not on ink */
 .marquee__row span {
   font-size: 11px;
@@ -231,14 +228,8 @@
   gap: 34px;
 }
 .marquee__row span::after {
-  content: '';
-  width: 5px;
-  height: 5px;
-  background: var(--grey-4);
-}
-.marquee__row b {
-  color: var(--paper);
-  font-weight: 400;
+  content: '—';
+  color: var(--grey-3);
 }
 @keyframes marq {
   from {

@@ -157,9 +157,7 @@ export function Marquee() {
     <div className="marquee" aria-hidden="true">
       <div className="marquee__row">
         {[...items, ...items, ...items, ...items].map((t, i) => (
-          <span key={`${t}-${i}`}>
-            <b>{i % 3 === 0 ? '//' : '/'}</b> {t}
-          </span>
+          <span key={`${t}-${i}`}>{t}</span>
         ))}
       </div>
     </div>

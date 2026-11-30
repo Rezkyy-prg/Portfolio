@@ -151,15 +151,7 @@ const en: Ui = {
     openFor: 'open for work',
     heading: 'need a page that holds up in daylight?',
     colophonBody: 'type: JetBrains Mono. icons: a 50 glyph subset of Symbols Nerd Font Mono. everything else is code.',
-    marquee: [
-      'monochrome',
-      'square corners',
-      'lowercase type',
-      'one scroll engine',
-      'built, not generated',
-      'pixel seams',
-      'type first',
-    ],
+    marquee: ['game developer', 'handil bakti', 'web tinkerer', 'pixel enthusiast', 'lifelong learner'],
   },
   dino: {
     egg: 'easter egg 03 / dino',
