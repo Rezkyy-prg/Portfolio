@@ -45,8 +45,8 @@ export default async function Home() {
     <UiProvider>
       <ScrollProvider>
         <SiteFrame>
-          <Marquee />
           <Hero profile={profile} />
+          <Marquee />
           <About />
           <DitherBand from="light" height={52} />
           <Skills />
