@@ -61,8 +61,8 @@ export const idUi: Ui = {
   skills: {
     label: 'keahlian',
     heading: 'yang bisa aku pegang',
-    hint: 'klik satu baris — detailnya kebuka, bukan hover',
-    caption: 'sengaja mendatar — ini rail, bukan tumpukan kartu',
+    hint: 'klik satu baris buat buka detail',
+    caption: '',
     detail: 'detail',
     scroll: 'geser',
     assessed: 'dinilai sendiri',
@@ -71,10 +71,10 @@ export const idUi: Ui = {
   panels: {
     worksTitle: '01 / karya aku',
     worksBody:
-      'kumpulan proyek pribadi dan eksperimen di web dan game development. tiap build punya ide, tantangan, dan pelajarannya sendiri.',
+      'kumpulan proyek pribadi dan eksperimen di web dan game development.',
     infoTitle: '02 / soal aku',
     infoBody:
-      'pelajar di kalimantan selatan yang bikin game dan tampilan web, belajar terbuka, bikin antarmukanya sengaja monokrom, dan foto-fotonya dibiarin berwarna.',
+      'pelajar di kalimantan selatan yang bikin game dan antarmuka web.',
     projects: 'proyek',
     experience: 'riwayat',
     close: 'tutup',
@@ -90,7 +90,7 @@ export const idUi: Ui = {
     allWorks: 'cari di indeks lengkap',
     worksEndTitle: 'ada ide?',
     worksEndBody:
-      'aku selalu terbuka buat ide menarik, kolaborasi kreatif, atau apa pun yang layak dibangun. mau situs, konsep game, atau eksperimen baru — ceritain aja.',
+      'aku selalu terbuka buat ide menarik dan kolaborasi kreatif.',
     infoKicker: 'sedikit lebih dekat',
     infoBig: 'belajar sambil bikin, tumbuh dari pengalaman.',
     infoEndTitle: 'itu daftar singkatnya',
@@ -104,10 +104,10 @@ export const idUi: Ui = {
     hint: 'nggak ada yang terbit tanpa aku baca',
     published: 'terbit',
     nothing: 'belum ada yang terbit',
-    empty: 'belum ada kata di dinding ini. formnya ada di sebelah.',
+    empty: 'belum ada kata di dinding ini.',
     formTitle: 'tulis sesuatu',
     formBody:
-      'masuk ke tabel sqlite lokal, dan cuma muncul setelah aku setujui. tanpa akun, tanpa email.',
+      'tanpa akun. cuma muncul setelah aku setujui.',
     name: 'nama',
     handle: 'handle',
     role: 'peran',
@@ -115,7 +115,7 @@ export const idUi: Ui = {
     required: 'wajib, minimal 12',
     submit: 'kirim buat ditinjau',
     sending: 'mengirim…',
-    rate: 'satu entri per jam. nggak ada yang terbit tanpa aku baca.',
+    rate: 'satu entri per jam.',
     ok: 'sudah masuk antrean. muncul di dinding setelah aku baca — biasanya sehari.',
     err: 'gagal terkirim. coba sekali lagi.',
     net: 'jaringannya putus. coba lagi sebentar.',
@@ -183,7 +183,7 @@ export const idUi: Ui = {
     titleB: 'kertas',
     sideKicker: 'penerbit / tanggal / isi',
     sideBody:
-      'enam catatan: kursus, ujian, dan satu kompetisi. tiap kartu itu scan — buka buat lihat penerbit, tanggal, dan apa yang sebenarnya dipelajari.',
+      'enam catatan: kursus, ujian, satu kompetisi. tiap kartu itu scan.',
     courses: 'kursus',
     exam: 'ujian',
     competition: 'kompetisi',
@@ -208,14 +208,14 @@ export const idUi: Ui = {
     titleB: 'proyek',
     sideKicker: 'cari · saring · buka',
     sideBody:
-      'empat build: dua situs buat orang lain, satu portofolio, satu game. cari pakai nama, stack, atau tahun, atau saring ke web, game, mobile, atau ui/ux.',
+      'empat build: dua situs buat orang lain, satu portofolio, satu game.',
     search: 'cari',
     searchPlaceholder: 'nama, stack, tahun…',
     filter: 'kategori',
     all: 'semua',
     projectsLabel: 'proyek',
     hint: 'tekan / buat nyari',
-    empty: 'nggak ada yang cocok. coba kata lain, atau hapus filternya.',
+    empty: 'nggak ada yang cocok. coba kata lain.',
     reset: 'hapus filter',
     readCase: 'baca studi kasusnya',
     repo: 'repository',
@@ -250,8 +250,6 @@ export const idUi: Ui = {
     whereToLook: 'mulai dari mana',
     play: 'coba demonya',
     openTab: 'buka di tab baru',
-    englishOnly:
-      'studi kasus panjangnya ditulis dalam bahasa inggris — demo dan tautannya tetap sama.',
   },
 };
 

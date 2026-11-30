@@ -118,7 +118,7 @@ export type Ui = {
     back: string;
   };
   settings: { title: string; theme: string; language: string; dark: string; light: string; darkNote: string; lightNote: string; english: string; indonesian: string; saved: string; done: string; close: string };
-  cases: { background: string; process: string; features: string; demo: string; links: string; next: string; back: string; ask: string; howToPlay: string; whereToLook: string; play: string; openTab: string; englishOnly: string };
+  cases: { background: string; process: string; features: string; demo: string; links: string; next: string; back: string; ask: string; howToPlay: string; whereToLook: string; play: string; openTab: string };
 };
 
 export type IdContent = {

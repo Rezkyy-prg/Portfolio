@@ -50,12 +50,6 @@ export function Footer() {
   return (
     <footer className="footer" data-scroll-section>
       <div className="footer__top">
-        <div>
-          <span className="t-small">{copy.ui.contact.kicker}</span>
-          <h2 className="t-h2" style={{ marginTop: 10, maxWidth: '22ch' }}>
-            {t.heading}
-          </h2>
-        </div>
         <div className="footer__side">
           <div className="footer__card">
             <div>
