@@ -121,21 +121,27 @@ export function Nav() {
 
         <div className="nav__end">
           <span className="t-small">{copy.ui.hero.reply}…</span>
-          <SettingsButton />
           <button type="button" className="btn btn--sm btn--solid" onClick={() => go('contact')}>
             {copy.ui.nav.needMe}
             <Icon name="arrow-right" />
           </button>
-          <button
-            type="button"
-            className="nav__index-btn"
-            aria-expanded={sheet}
-            aria-controls="nav-sheet"
-            onClick={() => setSheet((v) => !v)}
-          >
-            {sheet ? copy.ui.panels.close : copy.ui.nav.index}
-            <Icon name={sheet ? 'close' : 'grid'} />
-          </button>
+          <div className="nav__tools">
+            <SettingsButton />
+            <button
+              type="button"
+              className="nav__burger"
+              aria-expanded={sheet}
+              aria-controls="nav-sheet"
+              aria-label={sheet ? copy.ui.panels.close : copy.ui.nav.index}
+              onClick={() => setSheet((v) => !v)}
+            >
+              <span className="nav__burger-lines" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </button>
+          </div>
         </div>
 
         <div className="nav__progress" aria-hidden="true">
