@@ -334,20 +334,6 @@
 [data-theme='light'] .ghcard__repo {
   color: var(--grey-2);
 }
-[data-theme='light'] .ghsignal {
-  background: transparent;
-}
-[data-theme='light'] .ghsignal div {
-  background: var(--ink-2);
-  border-color: var(--line-soft);
-}
-[data-theme='light'] .ghsignal span {
-  color: var(--grey-2);
-}
-[data-theme='light'] .ghsignal b {
-  color: var(--paper);
-}
-
 /* the gear sits inside a tight nav row — keep the label on one line */
 .nav__gear {
   white-space: nowrap;

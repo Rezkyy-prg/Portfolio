@@ -28,8 +28,7 @@ export const idUi: Ui = {
     fresh: 'baru',
     cached: 'cache',
     reply: 'dibalas dalam',
-    replyValue: '~1 hari',
-    timezone: 'zona waktu',
+
     ghProfile: 'buka profil',
     ghRepos: 'repo',
     ghFollowers: 'pengikut',

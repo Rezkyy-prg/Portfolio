@@ -262,7 +262,6 @@
   pointer-events: none;
 }
 
-
 /* a blocky dither seam used on buttons and cards: the mask pattern shifts
    in steps on hover, so the edge reads as ascii-art pixels rather than a fade */
 .dither-edge {
@@ -297,35 +296,3 @@
 }
 
 /* the small signal block under the github card */
-.ghsignal {
-  border: 1px solid var(--line-soft);
-  display: grid;
-  background: #0a0a0a;
-}
-.ghsignal div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  color: var(--grey-3);
-}
-.ghsignal div:last-child {
-  border-bottom: 0;
-}
-.ghsignal b {
-  color: var(--paper);
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-}
-.ghsignal .dot {
-  width: 5px;
-  height: 5px;
-  background: var(--paper);
-  margin-right: 6px;
-  display: inline-block;
-}

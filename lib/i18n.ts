@@ -30,8 +30,6 @@ const en: Ui = {
     fresh: '',
     cached: 'cached',
     reply: 'reply within',
-    replyValue: '~1 day',
-    timezone: 'timezone',
     ghProfile: 'open profile',
     ghRepos: 'repos',
     ghFollowers: 'followers',

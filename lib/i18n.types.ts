@@ -14,8 +14,6 @@ export type Ui = {
     fresh: string;
     cached: string;
     reply: string;
-    replyValue: string;
-    timezone: string;
     ghProfile: string;
     ghRepos: string;
     ghFollowers: string;

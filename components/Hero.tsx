@@ -245,16 +245,6 @@ export function Hero({ profile }: { profile: GithubProfile }) {
             <span>{profile.live ? t.hero.fresh : t.hero.cached}</span>
           </div>
           <GithubCard profile={profile} />
-          <div className="ghsignal" aria-label="availability">
-            <div>
-              <span>{t.hero.reply}</span>
-              <b>{t.hero.replyValue}</b>
-            </div>
-            <div>
-              <span>{t.hero.timezone}</span>
-              <b>wita / gmt+8</b>
-            </div>
-          </div>
         </div>
       </div>
 
