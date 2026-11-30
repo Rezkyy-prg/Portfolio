@@ -54,7 +54,7 @@ export function DitherBand({ from = 'light', height = 44 }: { from?: 'light' | '
   }, [from, height]);
 
   return (
-    <div className="dither" style={{ height }} aria-hidden="true">
+    <div className="dither" style={{ height }} aria-hidden="true" data-scroll-section>
       <canvas ref={ref} />
     </div>
   );

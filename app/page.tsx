@@ -2,7 +2,7 @@ import { desc, eq } from 'drizzle-orm';
 import { About } from '@/components/About';
 import { Contact } from '@/components/Contact';
 import { DitherBand } from '@/components/Dither';
-import { Footer, Marquee } from '@/components/Footer';
+import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { Skills } from '@/components/Skills';
 import { SiteFrame } from '@/components/SiteFrame';
@@ -46,7 +46,6 @@ export default async function Home() {
       <ScrollProvider>
         <SiteFrame>
           <Hero profile={profile} />
-          <Marquee />
           <About />
           <DitherBand from="light" height={52} />
           <Skills />

@@ -8,6 +8,7 @@ import { GithubCard } from "./GithubCard";
 import { useScroll } from "@/lib/scroll";
 import { useUi } from "./UiProvider";
 import { useCopy } from "@/lib/use-copy";
+import { Marquee } from "./Footer";
 import type { GithubProfile } from "@/lib/github";
 
 const GLYPHS = "▓▒░#*+=-/\\|<>[]{}%$&@";
@@ -264,6 +265,8 @@ export function Hero({ profile }: { profile: GithubProfile }) {
             <b>{value}</b>
           </div>
         ))}
-      </div>    </section>
+      </div>
+      <Marquee />
+    </section>
   );
 }
