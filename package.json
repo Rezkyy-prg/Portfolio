@@ -13,7 +13,8 @@
     "db:push:remote": "node scripts/db-remote.mjs push",
     "db:copy": "node scripts/db-remote.mjs copy",
     "db:status": "node scripts/db-remote.mjs status",
-    "db:token:check": "node scripts/token-swap.mjs --check"
+    "db:token:check": "node scripts/token-swap.mjs --check",
+    "db:token:rotate": "node scripts/turso-rotate.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
