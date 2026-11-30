@@ -36,7 +36,7 @@ export function Footer() {
   const copy = useCopy();
   const site = copy.site;
   const t = copy.ui.footer;
-  const { scrollToTop, scrollToId } = useScroll();
+  const { scrollToId } = useScroll();
   const wordRef = useRef<HTMLSpanElement>(null);
 
   useScrollFrame(() => {
@@ -53,10 +53,6 @@ export function Footer() {
         <div className="footer__side">
           <div className="footer__card">
             <div>
-              <span>{t.available}</span>
-              <b>freelance + full time</b>
-            </div>
-            <div>
               <span>{t.based}</span>
               <b>{site.locationShort}</b>
             </div>
@@ -65,10 +61,6 @@ export function Footer() {
               <b>~1 day</b>
             </div>
           </div>
-          <button type="button" className="btn dither-edge" onClick={() => scrollToTop()} data-cursor="grow">
-            {t.backTop}
-            <Icon name="arrow-up" />
-          </button>
         </div>
       </div>
 
@@ -131,9 +123,7 @@ export function Footer() {
 
       <div className="footer__boot">
         <span className="set">
-          <span>© {site.year} rez</span>
-          <span>{t.builtIn}</span>
-          <span>{t.noGradients}</span>
+          <span>© {site.year} Muhammad Rezky Maulana</span>
         </span>
         <span className="set">
           <span>
