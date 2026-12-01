@@ -12,14 +12,14 @@
     "**/.next": true,
     "**/.cache": true,
     "**/node_modules": true,
-    "**/images": true,
-    "**/data": true
+    "**/assets": true,
+    "**/database": true
   },
   "files.watcherExclude": {
     "**/.next/**": true,
     "**/.cache/**": true,
     "**/node_modules/**": true,
-    "**/images/**": true
+    "**/assets/**": true
   },
   "files.associations": {
     "*.css": "css"

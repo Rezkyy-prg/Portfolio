@@ -25,7 +25,7 @@ if (existsSync('.env.local')) {
   }
 }
 
-const LOCAL = 'file:./data/portfolio.db';
+const LOCAL = 'file:./database/portfolio.db';
 const remoteUrl = process.env.DATABASE_URL ?? process.env.TURSO_DATABASE_URL;
 const authToken = process.env.DATABASE_AUTH_TOKEN ?? process.env.TURSO_AUTH_TOKEN;
 const command = process.argv[2] ?? 'status';

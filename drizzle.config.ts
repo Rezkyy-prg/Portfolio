@@ -1,7 +1,7 @@
 import type { Config } from 'drizzle-kit';
 
 // a local file, or a remote libsql database (turso) with its token.
-const url = process.env.DATABASE_URL ?? process.env.TURSO_DATABASE_URL ?? 'file:./data/portfolio.db';
+const url = process.env.DATABASE_URL ?? process.env.TURSO_DATABASE_URL ?? 'file:./database/portfolio.db';
 const authToken = process.env.DATABASE_AUTH_TOKEN ?? process.env.TURSO_AUTH_TOKEN;
 
 // drizzle-kit types sqlite credentials as { url } only; the libsql client behind

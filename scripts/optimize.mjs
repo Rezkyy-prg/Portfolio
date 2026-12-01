@@ -1,12 +1,12 @@
 // Converts any jpg / jpeg / png in public/img to a webp next to it, then moves
-// the original into images/ so the served folder stays light.
+// the original into assets/source-images/ so the served folder stays light.
 // Run after dropping new scans/screenshots in:  node scripts/optimize.mjs
 import sharp from 'sharp';
 import { readdir, mkdir, rename } from 'node:fs/promises';
 import path from 'node:path';
 
 const dir = 'public/img';
-const archive = 'images';
+const archive = 'assets/source-images';
 await mkdir(dir, { recursive: true });
 await mkdir(archive, { recursive: true });
 

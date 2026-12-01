@@ -3,7 +3,7 @@
 import { mkdir } from 'node:fs/promises';
 import { createClient } from '@libsql/client';
 
-const url = process.env.DATABASE_URL ?? 'file:./data/portfolio.db';
+const url = process.env.DATABASE_URL ?? 'file:./database/portfolio.db';
 if (url.startsWith('file:')) await mkdir('./data', { recursive: true });
 
 const db = createClient({ url });

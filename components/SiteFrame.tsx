@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Nav } from './Nav';
-import { KyokoSiteBg } from './kyoko/KyokoScene';
+import { KyokoSiteBg } from './background/KyokoScene';
 import { Cursor } from './Cursor';
 import { WorksPanel, InfoPanel } from './Panels';
 import { ProjectSheet } from './ProjectSheet';

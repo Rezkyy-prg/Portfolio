@@ -6,7 +6,7 @@ import * as schema from './schema';
 // local file by default; a libsql:// url (turso, sqld, …) turns this into a remote
 // database. the TURSO_* names are the ones hosting dashboards usually hand out.
 const url =
-  process.env.DATABASE_URL ?? process.env.TURSO_DATABASE_URL ?? 'file:./data/portfolio.db';
+  process.env.DATABASE_URL ?? process.env.TURSO_DATABASE_URL ?? 'file:./database/portfolio.db';
 const authToken = process.env.DATABASE_AUTH_TOKEN ?? process.env.TURSO_AUTH_TOKEN;
 
 // a placeholder in the hosting dashboard is the most common deploy mistake: the

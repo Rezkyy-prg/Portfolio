@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import '../../styles/kyoko.css';
-import { KyokoStage } from '@/components/kyoko/KyokoScene';
+import { KyokoStage } from '@/components/background/KyokoScene';
 
 export const metadata: Metadata = {
   title: 'kyoko / ascii study',

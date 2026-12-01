@@ -16,12 +16,12 @@ next-env.d.ts
 !.env.example
 
 # scratch sqlite file: the live data lives in turso
-data/*.db
-data/*.db-*
-data/*.db-journal
+database/*.db
+database/*.db-*
+database/*.db-journal
 
 # photo originals, before scripts/optimize.mjs writes public/img
-images/
+assets/source-images/
 
 # hosts, editors, os noise
 .vercel/
