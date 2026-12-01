@@ -154,6 +154,15 @@ ol {
   transform: translateY(0.04em);
 }
 
+/* inline svg marks (scratch) sit at the same size as a nerd glyph */
+.scratch-mark {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: -0.12em;
+}
+
 /* scrollbar — a thin greyscale bar, nothing native and rounded */
 * {
   scrollbar-width: thin;

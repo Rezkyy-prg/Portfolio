@@ -254,6 +254,7 @@ export const projects: Project[] = [
       "the guestbook in words runs on sqlite through drizzle and publishes only after i approve the entry.",
     ],
     image: "/img/thissite.png",
+    repo: "https://github.com/Rezkyy-prg/Portfolio",
     caseStudy: "/works/this-site",
     metric: "1 page / 4 systems",
   },

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Icon } from './Icon';
+import { Icon, ScratchMark } from './Icon';
 import { useUi } from './UiProvider';
 import { useCopy } from '@/lib/use-copy';
 
@@ -92,7 +92,7 @@ export function ProjectSheet() {
                   {project.repo ? (
                     <a className="btn btn--sm" href={project.repo} target="_blank" rel="noreferrer noopener">
                       {t.source}
-                      <Icon name="github" />
+                      {project.repo.includes('scratch.mit.edu') ? <ScratchMark /> : <Icon name="github" />}
                     </a>
                   ) : (
                     <span className="pmodal__note">{t.noSource}</span>

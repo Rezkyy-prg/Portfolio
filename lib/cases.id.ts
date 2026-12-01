@@ -449,9 +449,10 @@ export const casesId: Record<string, Patch> = {
       rows: [
         {
           label: 'sumber',
-          value: 'belum publik',
-          href: 'mailto:rezkymaulana22111@gmail.com?subject=this%20site',
-          note: 'minta aja, nanti aku kirim — repository-nya masih lokal',
+          value: 'github.com/Rezkyy-prg/Portfolio',
+          href: 'https://github.com/Rezkyy-prg/Portfolio',
+          external: true,
+          note: 'seluruh situs ini — markup, stylesheet, dan datanya',
         },
         {
           label: 'sertifikat',

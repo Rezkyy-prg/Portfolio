@@ -490,9 +490,10 @@ export const cases: CaseStudy[] = [
       rows: [
         {
           label: 'source',
-          value: 'not public yet',
-          href: `mailto:rezkymaulana22111@gmail.com?subject=this%20site`,
-          note: 'ask and it is yours — the repository is local for now',
+          value: 'github.com/Rezkyy-prg/Portfolio',
+          href: 'https://github.com/Rezkyy-prg/Portfolio',
+          external: true,
+          note: 'the whole site — markup, styles and data included',
         },
         {
           label: 'certificates',
