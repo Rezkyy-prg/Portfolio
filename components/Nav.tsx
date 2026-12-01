@@ -82,11 +82,8 @@ export function Nav() {
             rez
             <i>/prg</i>
           </span>
-          <span className="nav__meta">
-            {copy.site.role}
-            <br />
-            {copy.site.locationShort}
-          </span>
+          {/* the role / location line is gone; the span stays as empty space */}
+          <span className="nav__meta" aria-hidden="true" />
         </a>
 
         <nav className="nav__links" aria-label="sections">
