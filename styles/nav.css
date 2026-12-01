@@ -57,6 +57,9 @@
 .nav__links {
   display: flex;
   align-items: stretch;
+  /* the section links sit against the right-hand actions; the logo keeps its
+     side, so the band between them stays empty */
+  justify-content: flex-end;
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -329,41 +332,11 @@
   }
 }
 
-.nav__readout {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: auto;
-  padding-inline: clamp(10px, 1.4vw, 20px);
-  min-width: 0;
-  flex: 0 1 auto;
-  overflow: hidden;
-}
-.nav__readout-idx {
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
-  color: var(--grey-3);
-  white-space: nowrap;
-}
-.nav__readout-bar {
-  display: block;
-  width: clamp(40px, 7vw, 110px);
-  height: 1px;
-  background: var(--grey-5);
-  position: relative;
-  overflow: hidden;
-  flex: 0 0 auto;
-}
-.nav__readout-bar i {
-  position: absolute;
-  inset: 0;
-  background: var(--grey-2);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
 @media (max-width: 1180px) {
-  .nav__readout {
-    display: none;
+  /* below this width the links fill the band, so keep them from the brand
+     edge instead of overflowing out of it */
+  .nav__links {
+    justify-content: flex-start;
   }
 }
 

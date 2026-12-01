@@ -507,7 +507,6 @@
 [data-theme='light'] .sec-head__label,
 [data-theme='light'] .sec-head__note,
 [data-theme='light'] .nav__link,
-[data-theme='light'] .nav__readout-idx,
 [data-theme='light'] .nav__meta,
 [data-theme='light'] .t-small {
   color: var(--grey-2);

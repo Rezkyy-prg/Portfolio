@@ -17,7 +17,6 @@ export function Nav() {
   const [active, setActive] = useState('hero');
   const [sheet, setSheet] = useState(false);
   const progressRef = useRef<HTMLSpanElement>(null);
-  const readoutRef = useRef<HTMLElement>(null);
   const stateRef = useRef({ active: 'hero', docH: 1, winH: 1 });
 
   useScrollFrame((y) => {
@@ -28,7 +27,6 @@ export function Nav() {
       const max = height - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       progress.style.transform = `scaleX(${ratio})`;
-      if (readoutRef.current) readoutRef.current.style.transform = `scaleX(${ratio})`;
     }
 
     let current = 'hero';
@@ -108,12 +106,6 @@ export function Nav() {
             {copy.ui.nav.certificates}
             <Icon name="external" />
           </Link>
-          <span className="nav__readout" aria-hidden="true">
-            <span className="nav__readout-idx">/ {active}</span>
-            <span className="nav__readout-bar">
-              <i ref={readoutRef} />
-            </span>
-          </span>
         </nav>
 
         <div className="nav__end">
