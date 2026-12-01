@@ -7,6 +7,11 @@
   border-top: 1px solid var(--line);
   overflow: hidden;
 }
+/* the hero closes itself under the marquee, so this second rule only made the
+   line under those moving words read twice */
+.hero + .about {
+  border-top: 0;
+}
 .about__grid {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr) 190px;

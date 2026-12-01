@@ -335,11 +335,14 @@
 .hero__strip div:last-child {
   border-right: 0;
 }
-/* the band no longer carries values: keep it as deliberate empty space,
-   including on phones where it would otherwise collapse to the 1px rule */
+/* the band no longer carries values: keep it as deliberate empty space and
+   hand its rule down to sit right above the marquee, so the moving words are
+   framed by one line above and one below */
 .hero__strip:empty {
   height: 44px;
   display: block;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
 }
 .hero__strip b {
   color: var(--paper);

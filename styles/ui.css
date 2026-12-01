@@ -207,6 +207,10 @@
   padding: 10px 0;
   background: var(--ink);
 }
+/* inside the hero that line is already drawn by the hero's own bottom rule */
+.hero .marquee {
+  border-bottom: 0;
+}
 .marquee__row {
   display: flex;
   align-items: center;
