@@ -335,6 +335,12 @@
 .hero__strip div:last-child {
   border-right: 0;
 }
+/* the band no longer carries values: keep it as deliberate empty space,
+   including on phones where it would otherwise collapse to the 1px rule */
+.hero__strip:empty {
+  height: 44px;
+  display: block;
+}
 .hero__strip b {
   color: var(--paper);
   font-weight: 400;

@@ -37,12 +37,7 @@ export function Hero({ profile }: { profile: GithubProfile }) {
         // opacity only: the primary button owns its own transform (magnetic hover),
         // and two effects writing `y` left it parked 14px low after the intro.
         .from('[data-hero="action"]', { opacity: 0, duration: 0.6, stagger: 0.08 }, 0.58)
-        .from('[data-hero="card"]', { y: 26, opacity: 0, duration: 0.9 }, 0.35)
-        .from(
-          '[data-hero="strip"] > div',
-          { opacity: 0, duration: 0.5, stagger: 0.06 },
-          0.7,
-        );
+        .from('[data-hero="card"]', { y: 26, opacity: 0, duration: 0.9 }, 0.35);
       tl.eventCallback('onComplete', () => {
         gsap.set('[data-hero="action"]', { clearProps: 'transform' });
       });
@@ -240,14 +235,8 @@ export function Hero({ profile }: { profile: GithubProfile }) {
         </div>
       </div>
 
-      <div className="hero__strip" data-hero="strip">
-        {t.hero.strip.map(([label, value]) => (
-          <div key={label}>
-            <span>{label}</span>
-            <b>{value}</b>
-          </div>
-        ))}
-      </div>
+      {/* the info band under the hero stays as empty space */}
+      <div className="hero__strip" data-hero="strip" aria-hidden="true" />
       <Marquee />
     </section>
   );
