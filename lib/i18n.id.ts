@@ -124,7 +124,7 @@ export const idUi: Ui = {
     rolePlaceholder: 'peran (opsional)',
   },
   contact: {
-    heading: 'butuh halaman yang tetap nyaman dilihat di siang hari?',
+    heading: 'Ingin website yang lebih dari sekadar tampil menarik?',
     kicker: 'halaman terakhir — bukan pekerjaan terakhir',
     email: 'email',
     copy: 'klik untuk menyalin',
