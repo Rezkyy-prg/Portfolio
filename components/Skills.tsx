@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon } from './Icon';
 import { useCopy } from '@/lib/use-copy';
 import { useScroll, useScrollFrame } from '@/lib/scroll';
@@ -20,9 +20,33 @@ export function Skills() {
   const hardRail = useRef<HTMLDivElement>(null);
   const softRail = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const inlineDetail = useRef<HTMLDivElement>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [inView, setInView] = useState(false);
+  // below 900px the rails stack into one column, so the detail panel has to sit
+  // inside the list (right under the pressed card) instead of under the stage.
+  const [compact, setCompact] = useState(false);
   const mobile = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 900px)');
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // keep the freshly opened panel in view without yanking the page around
+  useEffect(() => {
+    if (!compact || !openId) return;
+    const frame = requestAnimationFrame(() => {
+      inlineDetail.current?.scrollIntoView({
+        block: 'nearest',
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [compact, openId, reduced]);
 
   useEffect(() => {
     const el = root.current;
@@ -105,6 +129,25 @@ export function Skills() {
 
   let counter = 0;
 
+  const detailBody = open ? (
+    <>
+      <span className="t-small">
+        {`${open.name} / ${open.value}%`}
+        <br />
+        {t.assessed}
+      </span>
+      <p>{open.detail}</p>
+      <button
+        type="button"
+        className="skills__detail-close"
+        onClick={() => setOpenId(null)}
+        aria-label={t.collapse}
+      >
+        <Icon name="close" />
+      </button>
+    </>
+  ) : null;
+
   return (
     <section className="skills" id="skills" data-scroll-section ref={root} data-in={inView}>
       <div className="skills__hold" ref={hold}>
@@ -124,38 +167,52 @@ export function Skills() {
                 <div className="skills__rail" ref={g.rail}>
                   {g.items.map((s) => {
                     const index = counter++;
+                    const isOpen = openId === s.name;
                     return (
-                      <button
-                        type="button"
-                        key={s.name}
-                        className="sk dither-edge"
-                        style={{ '--i': index } as CSSProperties}
-                        data-open={openId === s.name}
-                        aria-expanded={openId === s.name}
-                        aria-controls="skill-detail"
-                        onClick={() => setOpenId((v) => (v === s.name ? null : s.name))}
-                      >
-                        <span>
-                          <span className="sk__top">
-                            <span>{String(index + 1).padStart(2, '0')}</span>
-                            <span>{s.note}</span>
+                      <Fragment key={s.name}>
+                        <button
+                          type="button"
+                          className="sk dither-edge"
+                          style={{ '--i': index } as CSSProperties}
+                          data-open={isOpen}
+                          aria-expanded={isOpen}
+                          aria-controls="skill-detail"
+                          onClick={() => setOpenId((v) => (v === s.name ? null : s.name))}
+                        >
+                          <span>
+                            <span className="sk__top">
+                              <span>{String(index + 1).padStart(2, '0')}</span>
+                              <span>{s.note}</span>
+                            </span>
+                            <span className="sk__name">{s.name}</span>
                           </span>
-                          <span className="sk__name">{s.name}</span>
-                        </span>
-                        <span>
-                          <span className="sk__bar" aria-hidden="true">
-                            {Array.from({ length: BARS }).map((_, b) => (
-                              <i key={b} data-on={b < Math.round((s.value / 100) * BARS)} />
-                            ))}
-                          </span>
-                          <span className="sk__foot">
-                            <span>{s.value}%</span>
-                            <span>
-                              {t.detail} <Icon name="chevron-right" />
+                          <span>
+                            <span className="sk__bar" aria-hidden="true">
+                              {Array.from({ length: BARS }).map((_, b) => (
+                                <i key={b} data-on={b < Math.round((s.value / 100) * BARS)} />
+                              ))}
+                            </span>
+                            <span className="sk__foot">
+                              <span>{s.value}%</span>
+                              <span>
+                                {t.detail} <Icon name="chevron-right" />
+                              </span>
                             </span>
                           </span>
-                        </span>
-                      </button>
+                        </button>
+                        {compact && isOpen && (
+                          <div
+                            className="skills__detail skills__detail--inline"
+                            id="skill-detail"
+                            ref={inlineDetail}
+                            data-open="true"
+                          >
+                            <div>
+                              <div className="skills__detail-inner">{detailBody}</div>
+                            </div>
+                          </div>
+                        )}
+                      </Fragment>
                     );
                   })}
                 </div>
@@ -163,26 +220,13 @@ export function Skills() {
             ))}
           </div>
 
-          <div className="skills__detail" id="skill-detail" data-open={!!open}>
-            <div>
-              <div className="skills__detail-inner">
-                <span className="t-small">
-                  {open ? `${open.name} / ${open.value}%` : ''}
-                  <br />
-                  {t.assessed}
-                </span>
-                <p>{open ? open.detail : ''}</p>
-                <button
-                  type="button"
-                  className="skills__detail-close"
-                  onClick={() => setOpenId(null)}
-                  aria-label={t.collapse}
-                >
-                  <Icon name="close" />
-                </button>
+          {!compact && (
+            <div className="skills__detail" id="skill-detail" data-open={!!open}>
+              <div>
+                <div className="skills__detail-inner">{detailBody}</div>
               </div>
             </div>
-          </div>
+          )}
 
           <div className="skills__hint">
             <span>{t.caption}</span>

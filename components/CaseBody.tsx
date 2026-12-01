@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { SettingsButton } from '@/components/Settings';
@@ -13,8 +14,15 @@ export function CaseBody({ slug }: { slug: string }) {
   const copy = useCopy();
   const t = copy.ui.cases;
   const item = getCaseFor(slug, lang);
+  const router = useRouter();
 
   if (!item) return null;
+
+  // on phones the case page gets a cross instead of the little back arrow
+  const closeCase = () => {
+    if (window.history.length > 1) router.back();
+    else router.push('/');
+  };
 
   const project = projects.find((p) => p.id === item.projectId);
   const others = casesFor(lang).filter((c) => c.slug !== item.slug);
@@ -38,7 +46,14 @@ export function CaseBody({ slug }: { slug: string }) {
           <a href={`#${demoAnchor}`}>{item.demo.kind === 'scratch' ? t.demo : t.links}</a>
         </nav>
         <div className="certs__bar-end">
-          <SettingsButton />
+          <button
+            type="button"
+            className="pcase__close"
+            onClick={closeCase}
+            aria-label={copy.ui.panels.close}
+          >
+            <Icon name="close" />
+          </button>
           <Link className="back" href="/">
             <Icon name="arrow-left" />
             <span>{t.back}</span>
@@ -52,6 +67,7 @@ export function CaseBody({ slug }: { slug: string }) {
             {item.primary.label}
             <Icon name={item.primary.external ? 'external' : 'arrow-right'} />
           </a>
+          <SettingsButton />
         </div>
       </div>
 

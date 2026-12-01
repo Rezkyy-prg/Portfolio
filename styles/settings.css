@@ -6,6 +6,9 @@
   gap: 7px;
   height: 100%;
   padding-inline: 14px;
+  /* kill the browser's default button border: it drew a stray white edge
+     right on the nav's outer corner */
+  border: 0;
   border-left: 1px solid var(--line-soft);
   font-family: var(--mono);
   font-size: 9px;
@@ -473,6 +476,21 @@
   background: #0a0a0a;
   color: #ffffff;
   border-color: #0a0a0a;
+}
+
+[data-theme='light'] .certsheet__nav {
+  background: transparent;
+  border-color: #c8c8c8;
+  color: #0a0a0a;
+}
+/* hover beats the light-mode colour above, otherwise the arrow disappears
+   into its own black background once pressed */
+[data-theme='light'] .certsheet__nav:hover,
+[data-theme='light'] .certsheet__nav:active,
+[data-theme='light'] .certsheet__nav:focus-visible {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #f5f5f5;
 }
 
 /* the small labels that sit on paper need the darker grey, not the mid one */

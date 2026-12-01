@@ -7,7 +7,9 @@
   top: 0;
   bottom: 0;
   width: min(680px, 100vw);
-  z-index: 86;
+  /* above the nav bar (90) so the drawer's own head and close button are
+     never painted over on mobile, still under the project sheet scrim (92) */
+  z-index: 91;
   background: var(--paper);
   color: var(--ink);
   display: flex;
@@ -351,6 +353,13 @@
   top: 0;
   background: var(--paper);
   z-index: 2;
+}
+.pmodal__head .drawer__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .pmodal__media {
   border-bottom: 1px solid #000;

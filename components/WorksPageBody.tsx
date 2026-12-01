@@ -75,7 +75,6 @@ export function WorksPageBody() {
           <Link href="/#words">{copy.ui.nav.words}</Link>
         </nav>
         <div className="certs__bar-end">
-          <SettingsButton />
           <Link className="back" href="/">
             <Icon name="arrow-left" />
             <span>{t.back}</span>
@@ -84,6 +83,7 @@ export function WorksPageBody() {
             {copy.ui.nav.needMe}
             <Icon name="arrow-right" />
           </Link>
+          <SettingsButton />
         </div>
       </div>
 

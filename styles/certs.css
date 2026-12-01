@@ -76,6 +76,10 @@
 .certs__bar-mid a:hover {
   color: var(--white);
 }
+/* the last link already runs into the action block's own divider */
+.certs__bar-mid a:last-child {
+  border-right: 0;
+}
 .certs__bar-note {
   margin-left: auto;
   display: flex;
@@ -88,12 +92,20 @@
   white-space: nowrap;
 }
 .certs__bar-end {
-  margin-left: 0;
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 10px;
   padding-inline: clamp(12px, 1.8vw, 22px);
   border-left: 1px solid var(--line);
+}
+/* pages without a burger keep the settings gear in the far right corner */
+.certs__bar-end .nav__gear {
+  margin-right: calc(clamp(12px, 1.8vw, 22px) * -1);
+  padding-inline: 14px 12px;
+  border-left: 1px solid var(--line);
+  border-right: 0;
+  align-self: stretch;
 }
 .certs__bar-end .back {
   display: inline-flex;
@@ -112,6 +124,41 @@
 .certs__bar-end .back:hover {
   color: var(--paper);
   border-color: var(--paper);
+}
+
+/* case pages on phones: a cross to leave the page, same shape as the drawer's */
+.pcase__close {
+  display: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  background: #0a0a0a;
+  color: #ffffff;
+  border: 1px solid #000;
+  box-shadow: 3px 3px 0 0 #000;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition:
+    transform 0.24s var(--ease),
+    box-shadow 0.24s var(--ease);
+}
+.pcase__close:hover,
+.pcase__close:focus-visible {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 1px 1px 0 0 #000;
+}
+.pcase__close:active {
+  transform: translate3d(3px, 3px, 0);
+  box-shadow: 0 0 0 0 #000;
+}
+@media (max-width: 900px) {
+  .pcase__close {
+    display: grid;
+  }
+  /* one way back is enough: the cross replaces the arrow */
+  .pcase .certs__bar-end .back {
+    display: none;
+  }
 }
 
 .certs__hero {
@@ -532,6 +579,12 @@
   .certs__bar-mid,
   .certs__bar-note {
     display: none;
+  }
+  .certs__bar-end {
+    gap: 8px;
+  }
+  .certs__bar-end .nav__gear {
+    padding-inline: 11px 9px;
   }
   .certs__grid {
     grid-template-columns: 1fr;

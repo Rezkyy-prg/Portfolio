@@ -11,6 +11,9 @@ import { useScroll } from '@/lib/scroll';
 import { Icon } from './Icon';
 import { useCopy } from '@/lib/use-copy';
 
+/** keep in step with the `max-width: 900px` rules in styles/ */
+const MOBILE_MAX = 900;
+
 export function SiteFrame({ children }: { children: ReactNode }) {
   const copy = useCopy();
   const { drawer, closeDrawer, projectId, closeProject, inverted, toggleInvert } =
@@ -23,8 +26,14 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const apply = () => {
-      const w = Math.min(680, window.innerWidth);
-      document.documentElement.style.setProperty('--push', drawer ? `${w}px` : '0px');
+      const vw = window.innerWidth;
+      const w = Math.min(680, vw);
+      // under the mobile breakpoint the drawer already covers the viewport, so
+      // pushing the shell adds nothing — and it widens the document past the
+      // screen, which makes mobile browsers inflate the layout viewport and
+      // shove fixed overlays (the project sheet) off to the right.
+      const push = vw <= MOBILE_MAX ? 0 : w;
+      document.documentElement.style.setProperty('--push', drawer ? `${push}px` : '0px');
     };
     apply();
     window.addEventListener('resize', apply);
